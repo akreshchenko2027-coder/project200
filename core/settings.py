@@ -1,5 +1,15 @@
+import os
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-default-key')
+DEBUG = os.getenv('DEBUG', 'True') == 'True'
+ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -13,7 +23,6 @@ INSTALLED_APPS = [
     'corsheaders',
     'drf_spectacular', 
 
-
     'users',
     'courses',
 ]
@@ -24,12 +33,14 @@ REST_FRAMEWORK = {
 
 SPECTACULAR_SETTINGS = {
     'TITLE': 'Online Learning Platform API',
-    'DESCRIPTION': 'API документація для платформи онлайн-навчання (Етап 3)',
+    'DESCRIPTION': 'API документація для платформи онлайн-навчання (Етап 4)',
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
 }
+
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -55,15 +66,15 @@ TEMPLATES = [
         },
     },
 ]
+
 AUTH_USER_MODEL = 'users.User'
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }   
+
 ROOT_URLCONF = 'core.urls'
-SECRET_KEY = 'django-insecure-change-me-to-a-secure-random-string-for-production'
-DEBUG = True
-ALLOWED_HOSTS = ['*']
 STATIC_URL = '/static/'
